@@ -1,4 +1,10 @@
 import React from "react";
+import MaintenancePage from "./pages/MaintenancePage";
+
+// ─── MODE MAINTENANCE ───────────────────────────────────────────────────────
+// Passez à false pour remettre le site en ligne.
+const MAINTENANCE_MODE = true;
+// ────────────────────────────────────────────────────────────────────────────
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
@@ -76,17 +82,17 @@ const App: React.FC = () => {
       <AuthProvider>
         <Router>
           <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/contact" element={<ContactPage />} />
-            <Route path="/team" element={<TeamPage />} />
-            <Route path="/team/:id" element={<TeamMemberDetails />} />
-            <Route path="/project/:id" element={<ProjectDetails />} />
-            <Route path="/project/:id" element={<ProjectDetails />} />
-            <Route path="/projects" element={<ProjectsPage />} />
-            <Route path="/service/:id" element={<ServiceDetails />} />
-            <Route path="/service/:id" element={<ServiceDetails />} />
-            <Route path="/blog" element={<BlogPage />} />
-            <Route path="/blog/:slug" element={<BlogPost />} />
+            {/* ─── Routes publiques – redirigées en mode maintenance ─── */}
+            <Route path="/" element={MAINTENANCE_MODE ? <MaintenancePage /> : <Home />} />
+            <Route path="/contact" element={MAINTENANCE_MODE ? <MaintenancePage /> : <ContactPage />} />
+            <Route path="/team" element={MAINTENANCE_MODE ? <MaintenancePage /> : <TeamPage />} />
+            <Route path="/team/:id" element={MAINTENANCE_MODE ? <MaintenancePage /> : <TeamMemberDetails />} />
+            <Route path="/project/:id" element={MAINTENANCE_MODE ? <MaintenancePage /> : <ProjectDetails />} />
+            <Route path="/projects" element={MAINTENANCE_MODE ? <MaintenancePage /> : <ProjectsPage />} />
+            <Route path="/service/:id" element={MAINTENANCE_MODE ? <MaintenancePage /> : <ServiceDetails />} />
+            <Route path="/blog" element={MAINTENANCE_MODE ? <MaintenancePage /> : <BlogPage />} />
+            <Route path="/blog/:slug" element={MAINTENANCE_MODE ? <MaintenancePage /> : <BlogPost />} />
+            {/* Login & Admin toujours accessibles même en maintenance */}
             <Route path="/login" element={<Login />} />
 
             {/* Routes Admin Protégées */}
