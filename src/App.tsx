@@ -3,7 +3,7 @@ import MaintenancePage from "./pages/MaintenancePage";
 
 // ─── MODE MAINTENANCE ───────────────────────────────────────────────────────
 // Passez à false pour remettre le site en ligne.
-const MAINTENANCE_MODE = true;
+const MAINTENANCE_MODE = false;
 // ────────────────────────────────────────────────────────────────────────────
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Header from "./components/Header";
