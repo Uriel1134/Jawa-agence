@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { supabase } from "../supabaseClient";
+import MonthCalendar from "../components/MonthCalendar";
 import {
   Slot,
   bookingError,
@@ -101,6 +102,7 @@ const StagePage: React.FC = () => {
 
   const days = useMemo(() => groupByDay(slots || []), [slots]);
   const daySlots = days.find(([k]) => k === day)?.[1] || [];
+  const counts = useMemo(() => new Map(days.map(([k, l]) => [k, l.length] as [string, number])), [days]);
 
   const pick = (s: Slot) => {
     setSlot(s);
@@ -183,72 +185,52 @@ const StagePage: React.FC = () => {
             <div className="grid gap-10 lg:grid-cols-12">
               {/* Créneau */}
               <div className="min-w-0 lg:col-span-7">
-                <Step n={1} label="Choisissez un jour" />
-                <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
-                  {days.map(([k, list]) => {
-                    const active = k === day;
-                    const iso = list[0].starts_at;
-                    return (
-                      <button
-                        key={k}
-                        type="button"
-                        onClick={() => {
-                          setDay(k);
-                          setSlot(null);
-                        }}
-                        className={`flex w-[5.5rem] shrink-0 flex-col items-center rounded-2xl border px-2 py-3 transition ${
-                          active
-                            ? "border-primary bg-primary text-white shadow-lg shadow-primary/25"
-                            : "border-gray-200 bg-white hover:border-primary dark:border-white/10 dark:bg-white/5"
-                        }`}
-                      >
-                        <span className={`text-[11px] font-semibold uppercase ${active ? "text-white/80" : "text-gray-500 dark:text-white/50"}`}>
-                          {fmtDay(iso, { weekday: "short" })}
-                        </span>
-                        <span className="mt-1 text-2xl font-bold leading-none">{fmtDay(iso, { day: "numeric" })}</span>
-                        <span className={`mt-1 text-xs ${active ? "text-white/80" : "text-gray-500 dark:text-white/50"}`}>{fmtDay(iso, { month: "short" })}</span>
-                        <span className={`mt-2 text-[11px] font-medium ${active ? "text-white" : "text-primary dark:text-[#8C7DFF]"}`}>
-                          {list.length} créneau{list.length > 1 ? "x" : ""}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
+                <Step n={1} label="Choisissez une date et une heure" />
+                <div className="grid gap-6 sm:grid-cols-[minmax(0,1fr)_10.5rem]">
+                  <MonthCalendar
+                    counts={counts}
+                    value={day}
+                    onChange={(k) => {
+                      setDay(k);
+                      setSlot(null);
+                    }}
+                  />
 
-                {day && (
-                  <div className="mt-10">
-                    <Step n={2} label={`Choisissez une heure · ${fmtDay(daySlots[0]?.starts_at || "")}`} />
-                    <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5">
-                      {daySlots.map((s) => {
-                        const active = slot?.id === s.id;
-                        return (
-                          <button
-                            key={s.id}
-                            type="button"
-                            data-time
-                            onClick={() => pick(s)}
-                            className={`rounded-xl border py-3 text-center text-sm font-semibold tabular-nums transition ${
-                              active
-                                ? "border-primary bg-primary text-white shadow-lg shadow-primary/25"
-                                : "border-gray-200 bg-white hover:border-primary hover:text-primary dark:border-white/10 dark:bg-white/5"
-                            }`}
-                          >
-                            {fmtTime(s.starts_at)}
-                          </button>
-                        );
-                      })}
+                  {day && (
+                    <div className="min-w-0">
+                      <p className="mb-3 text-sm font-semibold first-letter:uppercase">{fmtDay(daySlots[0]?.starts_at || "")}</p>
+                      <div className="grid grid-cols-3 gap-2 sm:max-h-[26rem] sm:grid-cols-1 sm:overflow-y-auto sm:pr-1">
+                        {daySlots.map((s) => {
+                          const active = slot?.id === s.id;
+                          return (
+                            <button
+                              key={s.id}
+                              type="button"
+                              data-time
+                              onClick={() => pick(s)}
+                              className={`rounded-xl border py-3 text-center text-sm font-semibold tabular-nums transition ${
+                                active
+                                  ? "border-primary bg-primary text-white shadow-lg shadow-primary/25"
+                                  : "border-gray-200 bg-white hover:border-primary hover:text-primary dark:border-white/10 dark:bg-white/5"
+                              }`}
+                            >
+                              {fmtTime(s.starts_at)}
+                            </button>
+                          );
+                        })}
+                      </div>
+                      <p className="mt-3 text-xs text-gray-500 dark:text-white/50">
+                        {daySlots[0]?.duration_min} min · {daySlots[0]?.location}
+                      </p>
                     </div>
-                    <p className="mt-4 text-sm text-gray-500 dark:text-white/50">
-                      {daySlots[0]?.duration_min} min · {daySlots[0]?.location}
-                    </p>
-                  </div>
-                )}
+                  )}
+                </div>
               </div>
 
               {/* Informations */}
               <div ref={formRef} className="min-w-0 scroll-mt-24 lg:col-span-5">
                 <div className="lg:sticky lg:top-28">
-                  <Step n={3} label="Vos informations" />
+                  <Step n={2} label="Vos informations" />
                   <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-soft dark:border-white/10 dark:bg-white/5 md:p-8">
                     {slot ? (
                       <div className="mb-6 rounded-xl bg-primary/5 p-4 dark:bg-primary/20">
