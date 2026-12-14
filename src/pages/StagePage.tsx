@@ -139,7 +139,8 @@ const StagePage: React.FC = () => {
       }
       return;
     }
-    await notifyBooking({ ...f, starts_at: slot.starts_at, duration_min: slot.duration_min, location: slot.location });
+    // Les e-mails partent en arrière-plan : le succès s'affiche sans attendre
+    void notifyBooking({ ...f, starts_at: slot.starts_at, duration_min: slot.duration_min, location: slot.location });
     setBusy(false);
     setDone({ id: (data as any)?.booking_id || slot.id, slot });
     window.scrollTo({ top: 0, behavior: "smooth" });

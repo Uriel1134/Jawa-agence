@@ -122,9 +122,13 @@ export const notifyBooking = async (data: {
   location: string;
 }) => {
   const when = fmtFull(data.starts_at);
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 20000);
   try {
     await fetch(`https://formsubmit.co/ajax/${NOTIFY_EMAIL}`, {
       method: "POST",
+      keepalive: true,
+      signal: ctrl.signal,
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({
         _subject: `Entretien de stage réservé · ${data.full_name} · ${when}`,
@@ -147,6 +151,8 @@ export const notifyBooking = async (data: {
     });
   } catch {
     /* La réservation est enregistrée même si l'e-mail échoue */
+  } finally {
+    clearTimeout(timer);
   }
 };
 
