@@ -13,8 +13,8 @@ const StructuredData: React.FC<StructuredDataProps> = ({ type = 'organization', 
         "@type": "Organization",
         "name": "JAWA Agency",
         "alternateName": "JAWA Agence",
-        "url": "https://www.jawa-agence.me",
-        "logo": "https://www.jawa-agence.me/logo.png",
+        "url": "https://www.jawa-agence.com",
+        "logo": "https://www.jawa-agence.com/logo.png",
         "description": "Agence digitale innovante au Bénin spécialisée en développement web, applications mobiles, UI/UX design, branding et maintenance informatique.",
         "address": {
             "@type": "PostalAddress",
@@ -29,7 +29,7 @@ const StructuredData: React.FC<StructuredDataProps> = ({ type = 'organization', 
         "contactPoint": {
             "@type": "ContactPoint",
             "contactType": "customer service",
-            "email": "contact@jawa-agence.me",
+            "email": "contact@jawa-agence.com",
             "availableLanguage": ["French", "English"]
         },
         "sameAs": [
@@ -44,8 +44,8 @@ const StructuredData: React.FC<StructuredDataProps> = ({ type = 'organization', 
         "@context": "https://schema.org",
         "@type": "LocalBusiness",
         "name": "JAWA Agency",
-        "image": "https://www.jawa-agence.me/logo.png",
-        "url": "https://www.jawa-agence.me",
+        "image": "https://www.jawa-agence.com/logo.png",
+        "url": "https://www.jawa-agence.com",
         "telephone": "+229-XX-XX-XX-XX",
         "priceRange": "$$",
         "address": {
@@ -78,12 +78,12 @@ const StructuredData: React.FC<StructuredDataProps> = ({ type = 'organization', 
         "@context": "https://schema.org",
         "@type": "WebSite",
         "name": "JAWA Agency",
-        "url": "https://www.jawa-agence.me",
+        "url": "https://www.jawa-agence.com",
         "potentialAction": {
             "@type": "SearchAction",
             "target": {
                 "@type": "EntryPoint",
-                "urlTemplate": "https://www.jawa-agence.me/search?q={search_term_string}"
+                "urlTemplate": "https://www.jawa-agence.com/search?q={search_term_string}"
             },
             "query-input": "required name=search_term_string"
         }
@@ -141,7 +141,7 @@ const StructuredData: React.FC<StructuredDataProps> = ({ type = 'organization', 
                     "name": "JAWA Agency",
                     "logo": {
                         "@type": "ImageObject",
-                        "url": "https://www.jawa-agence.me/logo.png"
+                        "url": "https://www.jawa-agence.com/logo.png"
                     }
                 },
                 "datePublished": data.datePublished || new Date().toISOString(),

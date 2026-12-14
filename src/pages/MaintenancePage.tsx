@@ -50,8 +50,8 @@ export default function MaintenancePage() {
           <div style={s.metaRow}>
             <span style={s.metaKey}>Contact</span>
             <span style={s.metaVal}>
-              <a href="mailto:contact@jawa-agence.me" style={s.link}>
-                contact@jawa-agence.me
+              <a href="mailto:contact@jawa-agence.com" style={s.link}>
+                contact@jawa-agence.com
               </a>
             </span>
           </div>

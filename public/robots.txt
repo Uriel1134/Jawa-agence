@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /api
 
-Sitemap: https://www.jawa-agence.me/sitemap.xml
+Sitemap: https://www.jawa-agence.com/sitemap.xml
