@@ -3,6 +3,7 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { supabase } from "../supabaseClient";
 import MonthCalendar from "../components/MonthCalendar";
+import SelectMenu from "../components/SelectMenu";
 import {
   Slot,
   bookingError,
@@ -44,11 +45,10 @@ type Form = {
   school: string;
   field: string;
   period: string;
-  cv_url: string;
   message: string;
 };
 
-const EMPTY: Form = { full_name: "", email: "", phone: "", school: "", field: "", period: "", cv_url: "", message: "" };
+const EMPTY: Form = { full_name: "", email: "", phone: "", school: "", field: "", period: "", message: "" };
 
 const useNoIndex = () => {
   useEffect(() => {
@@ -128,7 +128,6 @@ const StagePage: React.FC = () => {
       p_school: f.school,
       p_field: f.field,
       p_period: f.period,
-      p_cv_url: f.cv_url,
       p_message: f.message
     });
     if (err) {
@@ -258,19 +257,16 @@ const StagePage: React.FC = () => {
                       <Field label="École / Université">
                         <input className={input} value={f.school} onChange={on("school")} maxLength={160} />
                       </Field>
-                      <Field label="Domaine souhaité *">
-                        <select className={input} value={f.field} onChange={on("field")} required>
-                          <option value="">Sélectionner</option>
-                          {FIELDS.map((x) => (
-                            <option key={x}>{x}</option>
-                          ))}
-                        </select>
-                      </Field>
-                      <Field label="Période de stage">
+                      <SelectMenu
+                        label="Domaine souhaité *"
+                        labelClassName="text-xs font-semibold text-gray-600 dark:text-white/60"
+                        value={f.field}
+                        options={FIELDS}
+                        onChange={(v) => setF((p) => ({ ...p, field: v }))}
+                        required
+                      />
+                      <Field label="Période de stage" className="sm:col-span-2">
                         <input className={input} value={f.period} onChange={on("period")} placeholder="ex. juin à août" maxLength={160} />
-                      </Field>
-                      <Field label="Lien vers votre CV">
-                        <input type="url" className={input} value={f.cv_url} onChange={on("cv_url")} placeholder="https://drive…" maxLength={500} />
                       </Field>
                       <Field label="Un mot sur vous" className="sm:col-span-2">
                         <textarea

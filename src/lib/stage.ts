@@ -142,7 +142,6 @@ export const notifyBooking = async (data: {
         École: data.school || "—",
         Domaine: data.field || "—",
         Période: data.period || "—",
-        CV: data.cv_url || "—",
         Message: data.message || "—"
       })
     });
