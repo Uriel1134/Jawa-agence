@@ -48,6 +48,8 @@ import BlogPost from "./pages/BlogPost";
 import BlogManager from "./pages/admin/BlogManager";
 import BlogEditor from "./pages/admin/BlogEditor";
 import CommentsManager from "./pages/admin/CommentsManager";
+import InternshipManager from "./pages/admin/InternshipManager";
+import StagePage from "./pages/StagePage";
 
 import ScrollBackground from "./components/ScrollBackground";
 import StructuredData from "./components/StructuredData";
@@ -91,6 +93,7 @@ const App: React.FC = () => {
             <Route path="/projects" element={MAINTENANCE_MODE ? <MaintenancePage /> : <ProjectsPage />} />
             <Route path="/service/:id" element={MAINTENANCE_MODE ? <MaintenancePage /> : <ServiceDetails />} />
             <Route path="/blog" element={MAINTENANCE_MODE ? <MaintenancePage /> : <BlogPage />} />
+            <Route path="/stage" element={MAINTENANCE_MODE ? <MaintenancePage /> : <StagePage />} />
             <Route path="/blog/:slug" element={MAINTENANCE_MODE ? <MaintenancePage /> : <BlogPost />} />
             {/* Login & Admin toujours accessibles même en maintenance */}
             <Route path="/login" element={<Login />} />
@@ -115,6 +118,7 @@ const App: React.FC = () => {
                 <Route path="blog/new" element={<BlogEditor />} />
                 <Route path="blog/edit/:id" element={<BlogEditor />} />
                 <Route path="comments" element={<CommentsManager />} />
+                <Route path="stage" element={<InternshipManager />} />
               </Route>
             </Route>
           </Routes>

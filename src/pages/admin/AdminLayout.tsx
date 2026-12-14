@@ -39,6 +39,16 @@ const AdminLayout: React.FC = () => {
                         Tableau de bord
                     </Link>
 
+                    <Link
+                        to="/admin/stage"
+                        className={`group flex items-center rounded-xl px-4 py-3.5 text-sm font-medium transition-all duration-200 ${isActive('/admin/stage')
+                            ? 'bg-primary text-white shadow-lg shadow-primary/25'
+                            : 'text-white/60 hover:bg-white/5 hover:text-white'
+                            }`}
+                    >
+                        Entretiens de stage
+                    </Link>
+
                     <div className="pt-6 pb-2 px-4 text-[10px] font-bold uppercase tracking-widest text-white/30">
                         Contenu
                     </div>
